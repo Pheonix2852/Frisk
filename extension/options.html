@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frisk - Settings</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-primary: #0a0a0f;
+        --bg-secondary: #12121a;
+        --bg-tertiary: #1a1a2e;
+        --text-primary: #ffffff;
+        --text-secondary: #a0aec0;
+        --accent-cyan: #00d4ff;
+        --border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        min-height: 100vh;
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .logo {
+        font-size: 32px;
+      }
+
+      h1 {
+        font-size: 28px;
+        background: linear-gradient(135deg, var(--accent-cyan), #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      .section h2 {
+        font-size: 16px;
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .setting-row:last-child {
+        border-bottom: none;
+      }
+
+      .setting-info h3 {
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .setting-info p {
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      /* Toggle Switch */
+      .toggle {
+        position: relative;
+        width: 50px;
+        height: 26px;
+      }
+
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--bg-tertiary);
+        border-radius: 26px;
+        transition: 0.3s;
+      }
+
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background: var(--text-secondary);
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+
+      .toggle input:checked + .toggle-slider {
+        background: var(--accent-cyan);
+      }
+
+      .toggle input:checked + .toggle-slider:before {
+        transform: translateX(24px);
+        background: var(--bg-primary);
+      }
+
+      /* Whitelist */
+      .whitelist-input {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .whitelist-input input {
+        flex: 1;
+        padding: 12px 16px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-size: 14px;
+      }
+
+      .whitelist-input input:focus {
+        outline: none;
+        border-color: var(--accent-cyan);
+      }
+
+      .whitelist-input button {
+        padding: 12px 20px;
+        background: var(--accent-cyan);
+        color: var(--bg-primary);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .whitelist-input button:hover {
+        opacity: 0.9;
+      }
+
+      .whitelist-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .whitelist-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: var(--bg-tertiary);
+        border-radius: 20px;
+        font-size: 13px;
+      }
+
+      .whitelist-item button {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 0;
+        font-size: 16px;
+      }
+
+      .whitelist-item button:hover {
+        color: #ef4444;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 13px;
+        margin-top: 40px;
+      }
+
+      .footer a {
+        color: var(--accent-cyan);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <span class="logo">🛡️</span>
+        <h1>Frisk Settings</h1>
+      </div>
+
+      <div class="section">
+        <h2>Protection</h2>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h3>Auto-Scan Pages</h3>
+            <p>Automatically scan pages when you navigate to them</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="autoScan" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h3>Show Warning Overlays</h3>
+            <p>Display full-page warnings for dangerous sites</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="showWarnings" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Whitelist</h2>
+        <p
+          style="
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 13px;
+          "
+        >
+          Domains in this list will not be scanned or blocked.
+        </p>
+
+        <div class="whitelist-input">
+          <input
+            type="text"
+            id="whitelistInput"
+            placeholder="Enter domain (e.g., example.com)"
+          />
+          <button id="addWhitelist">Add</button>
+        </div>
+
+        <div class="whitelist-items" id="whitelistItems">
+          <!-- Items will be added here -->
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Backend Connection</h2>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h3>API URL</h3>
+            <p id="apiStatus">Checking connection...</p>
+          </div>
+          <span id="connectionIndicator" style="color: var(--text-secondary)"
+            >●</span
+          >
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Frisk AI Phishing Detection v1.0.0</p>
+        <p>
+          <a href="https://github.com/frisk-security" target="_blank">GitHub</a>
+          • <a href="mailto:support@frisk.security">Support</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const API_URL = "http://localhost:8000";
+
+      // Load settings
+      async function loadSettings() {
+        const settings = await chrome.storage.sync.get([
+          "autoScan",
+          "showWarnings",
+          "whitelist",
+        ]);
+
+        document.getElementById("autoScan").checked =
+          settings.autoScan !== false;
+        document.getElementById("showWarnings").checked =
+          settings.showWarnings !== false;
+
+        renderWhitelist(settings.whitelist || []);
+      }
+
+      // Save setting
+      async function saveSetting(key, value) {
+        await chrome.storage.sync.set({ [key]: value });
+      }
+
+      // Render whitelist
+      function renderWhitelist(items) {
+        const container = document.getElementById("whitelistItems");
+        container.innerHTML = items
+          .map(
+            (domain) => `
+        <div class="whitelist-item">
+          <span>${domain}</span>
+          <button onclick="removeWhitelist('${domain}')">×</button>
+        </div>
+      `
+          )
+          .join("");
+      }
+
+      // Add to whitelist
+      async function addWhitelist() {
+        const input = document.getElementById("whitelistInput");
+        const domain = input.value.trim().toLowerCase();
+
+        if (!domain) return;
+
+        const settings = await chrome.storage.sync.get(["whitelist"]);
+        const whitelist = settings.whitelist || [];
+
+        if (!whitelist.includes(domain)) {
+          whitelist.push(domain);
+          await chrome.storage.sync.set({ whitelist });
+          renderWhitelist(whitelist);
+        }
+
+        input.value = "";
+      }
+
+      // Remove from whitelist
+      async function removeWhitelist(domain) {
+        const settings = await chrome.storage.sync.get(["whitelist"]);
+        const whitelist = (settings.whitelist || []).filter(
+          (d) => d !== domain
+        );
+        await chrome.storage.sync.set({ whitelist });
+        renderWhitelist(whitelist);
+      }
+
+      // Check API connection
+      async function checkConnection() {
+        const indicator = document.getElementById("connectionIndicator");
+        const status = document.getElementById("apiStatus");
+
+        try {
+          const response = await fetch(`${API_URL}/health`, { method: "GET" });
+          if (response.ok) {
+            indicator.style.color = "#10b981";
+            status.textContent = "Connected to localhost:8000";
+          } else {
+            throw new Error("Not OK");
+          }
+        } catch {
+          indicator.style.color = "#ef4444";
+          status.textContent = "Cannot connect to backend";
+        }
+      }
+
+      // Event listeners
+      document.getElementById("autoScan").addEventListener("change", (e) => {
+        saveSetting("autoScan", e.target.checked);
+      });
+
+      document
+        .getElementById("showWarnings")
+        .addEventListener("change", (e) => {
+          saveSetting("showWarnings", e.target.checked);
+        });
+
+      document
+        .getElementById("addWhitelist")
+        .addEventListener("click", addWhitelist);
+
+      document
+        .getElementById("whitelistInput")
+        .addEventListener("keypress", (e) => {
+          if (e.key === "Enter") addWhitelist();
+        });
+
+      // Initialize
+      loadSettings();
+      checkConnection();
+    </script>
+  </body>
+</html>

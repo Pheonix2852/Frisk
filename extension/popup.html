@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frisk - AI Phishing Detection</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-container">
+      <!-- Header -->
+      <header class="popup-header">
+        <div class="logo">
+          <span class="logo-icon">🛡️</span>
+          <span class="logo-text">Frisk</span>
+        </div>
+        <div id="auth-status" class="auth-status"></div>
+        <button id="settings-btn" class="icon-btn" title="Settings">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+            ></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Subscription Banner -->
+      <div id="subscription-banner" class="subscription-banner"></div>
+
+      <!-- Main Content -->
+      <main class="popup-main">
+        <!-- Loading State -->
+        <div id="loading-state" class="state-card loading">
+          <div class="spinner"></div>
+          <p>Analyzing page...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="state-card error hidden">
+          <div class="error-icon">⚠️</div>
+          <h3>Unable to Scan</h3>
+          <p id="error-message">Could not connect to Frisk backend</p>
+          <button id="retry-btn" class="btn btn-primary">Retry Scan</button>
+        </div>
+
+        <!-- Result State -->
+        <div id="result-state" class="state-card result hidden">
+          <!-- Status Banner -->
+          <div id="status-banner" class="status-banner safe">
+            <div class="status-icon" id="status-icon">✓</div>
+            <div class="status-info">
+              <h2 id="status-text">Safe</h2>
+              <p id="status-domain">example.com</p>
+            </div>
+          </div>
+
+          <!-- Risk Meter -->
+          <div class="risk-section">
+            <div class="risk-header">
+              <span class="risk-label">Risk Score</span>
+              <span id="risk-value" class="risk-value">0%</span>
+            </div>
+            <div class="risk-bar">
+              <div id="risk-fill" class="risk-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Signals -->
+          <div class="signals-section">
+            <h3>Analysis</h3>
+            <ul id="signals-list" class="signals-list">
+              <!-- Signals will be populated here -->
+            </ul>
+          </div>
+
+          <!-- Details Accordion -->
+          <details class="details-section">
+            <summary>Detailed Report</summary>
+            <div id="details-content" class="details-content">
+              <!-- Details will be populated here -->
+            </div>
+          </details>
+
+          <!-- Actions -->
+          <div class="actions-section">
+            <button id="rescan-btn" class="btn btn-secondary">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="16"
+                height="16"
+              >
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path
+                  d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                ></path>
+              </svg>
+              Re-scan
+            </button>
+            <button id="report-btn" class="btn btn-ghost">Report Issue</button>
+          </div>
+        </div>
+
+        <!-- Skip State (for internal URLs) -->
+        <div id="skip-state" class="state-card skip hidden">
+          <div class="skip-icon">🔒</div>
+          <h3>Internal Page</h3>
+          <p>This page doesn't need to be scanned</p>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="popup-footer">
+        <span>Protected by Frisk AI</span>
+        <span class="version">v1.0.0</span>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+Training completed: 2025-12-27 20:19:28.687756
+Model: distilbert-base-uncased
+Epochs: 2
+Final metrics:
+  eval_loss: 0.1579853594303131
+  eval_accuracy: 0.95
+  eval_f1: 0.9482401656314698
+  eval_precision: 0.950207468879668
+  eval_recall: 0.9462809917355371
+  eval_runtime: 3.4311
+  eval_samples_per_second: 291.453
+  eval_steps_per_second: 72.863
+  epoch: 2.0

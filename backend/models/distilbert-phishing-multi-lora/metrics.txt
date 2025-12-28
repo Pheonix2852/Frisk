@@ -1,0 +1,21 @@
+Multi-Dataset Phishing Detection Model Metrics
+==================================================
+
+Training Date: 2025-12-27 23:17:51
+Training Duration: 0:19:42.099029
+
+Datasets Used:
+  - combined_full.json: 50000 samples
+  - ALL-phishing-domains.csv: 25000 samples
+  - ALL-phishing-links.csv: 25000 samples
+  - phishing_site_urls_cleaned.csv: 50000 samples
+
+Total Training Samples: 80,587
+Validation Samples: 10,073
+Test Samples: 10,074
+
+Test Results:
+  Accuracy:  0.9514
+  Precision: 0.9532
+  Recall:    0.9514
+  F1 Score:  0.9523

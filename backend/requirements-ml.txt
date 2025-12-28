@@ -1,0 +1,12 @@
+# Simple Hugging Face fine-tuning dependencies
+# Install PyTorch first: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Core fine-tuning packages
+transformers>=4.47.0
+peft>=0.14.0
+datasets>=3.2.0
+pandas>=2.2.0
+tqdm>=4.67.0
+
+# Optional: accelerate for faster training (not required)
+# accelerate>=1.2.0
