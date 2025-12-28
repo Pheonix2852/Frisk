@@ -56,35 +56,48 @@ optimizer.pt
 scheduler.pt
 rng_state.pth
 
-# Model checkpoints (keep config files)
-checkpoint-*/optimizer.pt
-checkpoint-*/scheduler.pt
-checkpoint-*/rng_state.pth
-checkpoint-*/trainer_state.json
+# Model checkpoints
+checkpoint-*/
 
-# Large data files
+# Large data files - CSV and JSON
 *.csv
-*.json
-!package.json
-!package-lock.json
-!tsconfig.json
-!tsconfig.*.json
-!eslint.config.js
-!vite.config.ts
-!adapter_config.json
-!tokenizer_config.json
-!special_tokens_map.json
+*.lst
+combined_full.json
+dataset_full.csv
+
+# Large archives
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Executables
+*.exe
+*.msi
+*.dmg
 
 # Extension builds
 *.crx
 *.pem
-*.zip
 
-# Training data
+# Training/Dataset folders
 Training Data/
 Dataset 1/
 ALL-phishing-domains/
 ALL-phishing-links/
+
+# Backend data folder (contains large files)
+backend/data/*.csv
+backend/data/*.json
+backend/data/*.exe
+backend/data/*.crx
 
 # Compiled files
 *.o
@@ -105,3 +118,15 @@ temp/
 .parcel-cache/
 .npm/
 .eslintcache
+
+# Keep these config files (overrides)
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.*.json
+!eslint.config.js
+!vite.config.ts
+!adapter_config.json
+!tokenizer_config.json
+!special_tokens_map.json
+!tokenizer.json
